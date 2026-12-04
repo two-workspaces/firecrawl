@@ -52,11 +52,11 @@
    "name": "API",
    "build": {},
    "source": {
-    "image": "ghcr.io/firecrawl/firecrawl:2.11.538"
+    "image": "ghcr.io/firecrawl/firecrawl:2.11.894"
    },
    "deploy": {
     "startCommand": "/bin/sh -c 'node -e \"const n=require(\\\"net\\\");const w=a=>new Promise(r=>{const t=()=>{const i=a.lastIndexOf(\\\":\\\");const s=n.connect(+a.slice(i+1),a.slice(0,i));s.on(\\\"connect\\\",()=>{s.end();r()});s.on(\\\"error\\\",()=>{s.destroy();setTimeout(t,2000)})};t()});Promise.all(process.env.WAIT_FOR.split(\\\" \\\").map(w)).then(()=>process.exit(0))\" && exec node dist/src/harness.js --start-docker'",
-    "healthcheckPath": "/v0/health/liveness",
+    "healthcheckPath": "/health/liveness",
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10,
     "healthcheckTimeout": 600
@@ -145,6 +145,11 @@
      "description": "Key in the queue dashboard URL: https://<your domain>/admin/<BULL_AUTH_KEY>/queues",
      "isOptional": false
     },
+    "BULL_AUTH_KEY_PATH_ROUTES": {
+     "defaultValue": "true",
+     "description": "Keeps the queue dashboard at /admin/<BULL_AUTH_KEY>/queues. Firecrawl turned that URL off by default in November 2026.",
+     "isOptional": false
+    },
     "OPENAI_API_KEY": {
      "defaultValue": "",
      "description": "Optional. Enables extract, JSON and summary formats. Any OpenAI-compatible API works with OPENAI_BASE_URL.",
@@ -192,7 +197,7 @@
    "name": "Playwright",
    "build": {},
    "source": {
-    "image": "ghcr.io/firecrawl/playwright-service@sha256:717699bf8a61d94451926c810d19ca1d36278192907e307bf5229a558b08fcc6"
+    "image": "ghcr.io/firecrawl/playwright-service@sha256:227ce3d8059173925a5a0697c63a1e947662cca934a609151651f578774edd5d"
    },
    "deploy": {
     "startCommand": null,
@@ -290,7 +295,7 @@
    "name": "Redis",
    "build": {},
    "source": {
-    "image": "redis:8.10.2-alpine"
+    "image": "redis:8.10.4-alpine"
    },
    "deploy": {
     "startCommand": "/bin/sh -c \"rm -rf /data/lost+found && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --maxmemory-policy noeviction --appendonly yes --dir /data\"",
@@ -319,7 +324,7 @@
    "name": "RabbitMQ",
    "build": {},
    "source": {
-    "image": "rabbitmq:4.1.8-alpine"
+    "image": "rabbitmq:4.4.1-alpine"
    },
    "deploy": {
     "startCommand": null,
