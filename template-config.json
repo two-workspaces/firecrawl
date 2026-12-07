@@ -52,7 +52,7 @@
    "name": "API",
    "build": {},
    "source": {
-    "image": "ghcr.io/firecrawl/firecrawl:2.11.894"
+    "image": "ghcr.io/firecrawl/firecrawl:2.11.900"
    },
    "deploy": {
     "startCommand": "/bin/sh -c 'node -e \"const n=require(\\\"net\\\");const w=a=>new Promise(r=>{const t=()=>{const i=a.lastIndexOf(\\\":\\\");const s=n.connect(+a.slice(i+1),a.slice(0,i));s.on(\\\"connect\\\",()=>{s.end();r()});s.on(\\\"error\\\",()=>{s.destroy();setTimeout(t,2000)})};t()});Promise.all(process.env.WAIT_FOR.split(\\\" \\\").map(w)).then(()=>process.exit(0))\" && exec node dist/src/harness.js --start-docker'",
@@ -295,7 +295,7 @@
    "name": "Redis",
    "build": {},
    "source": {
-    "image": "redis:8.10.4-alpine"
+    "image": "redis:8.12.1-alpine"
    },
    "deploy": {
     "startCommand": "/bin/sh -c \"rm -rf /data/lost+found && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --maxmemory-policy noeviction --appendonly yes --dir /data\"",
