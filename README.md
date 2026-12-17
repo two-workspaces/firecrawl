@@ -11,7 +11,7 @@ This template runs Firecrawl's official images at pinned versions, with an API k
 | Service | What it does |
 |---|---|
 | **Firecrawl** | The public endpoint. A small Caddy gateway that checks your API key and passes requests on. |
-| **API** | Firecrawl 2.11.894: the API plus its scrape, crawl and extract workers, in one container. |
+| **API** | Firecrawl 2.11.971: the API plus its scrape, crawl and extract workers, in one container. |
 | **Playwright** | Firecrawl's headless Chromium service for pages that need JavaScript. |
 | **Postgres** | Firecrawl's job queue (NuQ), PostgreSQL 17 with pg_cron, on a volume. |
 | **Redis** | Crawl state and rate limits, on a volume. |
@@ -73,7 +73,7 @@ const fc = new Firecrawl({ apiKey: "<FIRECRAWL_API_KEY>", apiUrl: "https://<your
 
 **Proxies.** Set `PROXY_SERVER`, `PROXY_USERNAME` and `PROXY_PASSWORD` on the API service. The Playwright service picks them up too.
 
-**Upgrade.** Change the API service's image tag to a newer [Firecrawl release](https://github.com/firecrawl/firecrawl/pkgs/container/firecrawl) (the tag looks like `ghcr.io/firecrawl/firecrawl:2.11.894`) and deploy. Deploys made before December 2026 run 2.11.538: releases since early November answer the health probe at `/health/liveness`, not `/v0/health/liveness`, so set that as the API service's healthcheck path (Settings) in the same change, or the deploy never goes healthy.
+**Upgrade.** Change the API service's image tag to a newer [Firecrawl release](https://github.com/firecrawl/firecrawl/pkgs/container/firecrawl) (the tag looks like `ghcr.io/firecrawl/firecrawl:2.11.971`) and deploy. Deploys made before December 2026 run 2.11.538: releases since early November answer the health probe at `/health/liveness`, not `/v0/health/liveness`, so set that as the API service's healthcheck path (Settings) in the same change, or the deploy never goes healthy.
 
 **Things to know.**
 
