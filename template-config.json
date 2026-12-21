@@ -52,7 +52,7 @@
    "name": "API",
    "build": {},
    "source": {
-    "image": "ghcr.io/firecrawl/firecrawl:2.11.971"
+    "image": "ghcr.io/firecrawl/firecrawl:2.11.984"
    },
    "deploy": {
     "startCommand": "/bin/sh -c 'node -e \"const n=require(\\\"net\\\");const w=a=>new Promise(r=>{const t=()=>{const i=a.lastIndexOf(\\\":\\\");const s=n.connect(+a.slice(i+1),a.slice(0,i));s.on(\\\"connect\\\",()=>{s.end();r()});s.on(\\\"error\\\",()=>{s.destroy();setTimeout(t,2000)})};t()});Promise.all(process.env.WAIT_FOR.split(\\\" \\\").map(w)).then(()=>process.exit(0))\" && exec node dist/src/harness.js --start-docker'",
@@ -197,7 +197,7 @@
    "name": "Playwright",
    "build": {},
    "source": {
-    "image": "ghcr.io/firecrawl/playwright-service@sha256:227ce3d8059173925a5a0697c63a1e947662cca934a609151651f578774edd5d"
+    "image": "ghcr.io/firecrawl/playwright-service@sha256:937fd57c1f093a2117d40ce0493bee4c9743ecc37f79564653b67425750903d6"
    },
    "deploy": {
     "startCommand": null,
@@ -246,7 +246,7 @@
    "name": "Postgres",
    "build": {},
    "source": {
-    "image": "ghcr.io/firecrawl/nuq-postgres@sha256:9b638af78d99873bc0ba2b57c9cbcd01df6ce96efeaa72d36cfbe0f76521e8fc"
+    "image": "ghcr.io/firecrawl/nuq-postgres@sha256:c2e33ff3b8d462800132cb4d9d00ea0069fb046784a85b471293931386b35fc5"
    },
    "deploy": {
     "startCommand": null,
